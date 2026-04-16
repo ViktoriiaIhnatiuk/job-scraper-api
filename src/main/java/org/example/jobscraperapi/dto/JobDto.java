@@ -1,9 +1,16 @@
 package org.example.jobscraperapi.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
 public class JobDto {
 
     private Long id;
+    @NotBlank(message = "Title cannot be empty")
+    @Size(min = 2, max = 100)
     private String title;
+    @NotBlank(message = "Company cannot be empty")
+    @Size(min = 2, max = 100)
     private String company;
 
     public JobDto() {
