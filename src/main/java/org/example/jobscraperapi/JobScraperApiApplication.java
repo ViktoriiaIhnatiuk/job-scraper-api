@@ -6,8 +6,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class JobScraperApiApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(JobScraperApiApplication.class, args);
-	}
+    public static void main(String[] args) {
+        SpringApplication.run(JobScraperApiApplication.class, args);
+    }
 
 }
