@@ -9,6 +9,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class JobService {
 
@@ -51,6 +53,11 @@ public class JobService {
 
     public Page<JobDto> searchJobByCompany(String company, Pageable pageable) {
         return jobRepository.findByCompanyContainingIgnoreCase(company, pageable)
+                .map(jobMapper::toDto);
+    }
+
+    public Page<JobDto> searchByTags(List<String> tags, Pageable pageable) {
+        return jobRepository.findDistinctByTagsIn(tags, pageable)
                 .map(jobMapper::toDto);
     }
 }

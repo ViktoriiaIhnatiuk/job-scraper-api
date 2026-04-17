@@ -19,9 +19,10 @@ public class Job {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(unique = true)
+    @Column(unique = true, columnDefinition = "TEXT")
     private String externalId;
 
+    @Column(columnDefinition = "TEXT")
     private String title;
     private String location;
     private String company;

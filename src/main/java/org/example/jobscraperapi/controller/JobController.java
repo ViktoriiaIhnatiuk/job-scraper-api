@@ -13,6 +13,8 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/jobs")
 @Tag(name = "Jobs API")
@@ -67,7 +69,7 @@ public class JobController {
 
     @Operation(
             summary = "Search by title",
-            description = "Searches a job by it's title"
+            description = "Returns a job by it's title"
     )
     @GetMapping("/search/title")
     public Page<JobDto> searchByTitle(@Parameter(description = "title of the job")@RequestParam String title, @PageableDefault(size = 10) Pageable pageable) {
@@ -80,7 +82,7 @@ public class JobController {
 
     @Operation(
             summary = "Search by company",
-            description = "Searches a job by hiring company name"
+            description = "Returns a job by hiring company name"
     )
     @GetMapping("/search/company")
     public Page<JobDto> searchByCompany(@Parameter(description = "hiring company name")@RequestParam String company, @PageableDefault(size = 10) Pageable pageable) {
@@ -88,5 +90,22 @@ public class JobController {
                 pageable.getPageNumber(),
                 pageable.getPageSize());
         return jobService.searchJobByCompany(company, safePageable);
+    }
+    @Operation(
+            summary = "Search by tags",
+            description = "Returns jobs that match any of the provided tags"
+    )
+    @GetMapping("/search/tags")
+    public Page<JobDto> searchByTags(
+            @Parameter(description = "List of tags to filter by") @RequestParam List<String> tags,
+            @PageableDefault(size = 10) Pageable pageable
+    ) {
+
+        Pageable safePageable = PageRequest.of(
+                pageable.getPageNumber(),
+                pageable.getPageSize(),
+                pageable.getSort()
+        );
+        return jobService.searchByTags(tags, safePageable);
     }
 }
