@@ -1,4 +1,4 @@
-# lobs_scraper_app
+# Jobs_scraper_app
 It is a simple Spring Boot application designed to automatically scrape, synchronize,and monitor job listings from the Techstars platform.
 
 Project structure
