@@ -1,5 +1,6 @@
 package org.example.jobscraperapi.service;
 
+import com.google.api.client.util.Value;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.example.jobscraperapi.model.Job;
@@ -24,8 +25,10 @@ public class JobSyncService {
 
     private final JobScraperService scraperService;
     private final JobRepository jobRepository;
+    @Value("${app.google-sheets-url}")
+    private String googleScriptUrl;
 
-    @Scheduled(fixedRate = 300000)
+    @Scheduled(fixedRate = 3600000)
     @Transactional
     public void performSync() {
         LocalDateTime start = LocalDateTime.now();
@@ -75,7 +78,7 @@ public class JobSyncService {
         return info.link().substring(info.link().lastIndexOf("/") + 1);
     }
 
-    private final String GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwhFmdyVpemhIX5ynnv5M8spYMerX85IgLJLTSMW6KDw2EzGN95rA7THYyBg8OiM-bcfw/exec";
+    private final String GOOGLE_SCRIPT_URL = googleScriptUrl;
 
     private void sendLogToSheets(int jobsCount, LocalDateTime startTime, long durationMs) {
         try {

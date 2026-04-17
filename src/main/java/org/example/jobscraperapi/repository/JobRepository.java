@@ -4,6 +4,7 @@ import org.example.jobscraperapi.model.Job;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -16,6 +17,6 @@ public interface JobRepository extends JpaRepository<Job, Long> {
 
     Page<Job> findByTitleContainingIgnoreCase(String title, Pageable pageable);
     Page<Job> findByCompanyContainingIgnoreCase(String company, Pageable pageable);
-
+    @Query("SELECT DISTINCT j FROM Job j JOIN j.tags t WHERE t IN :tags")
     Page<Job> findDistinctByTagsIn(List<String> tags, Pageable pageable);
 }
