@@ -17,5 +17,5 @@ public interface JobRepository extends JpaRepository<Job, Long> {
     Page<Job> findByTitleContainingIgnoreCase(String title, Pageable pageable);
     Page<Job> findByCompanyContainingIgnoreCase(String company, Pageable pageable);
 
-    Page<Job> findByTagsIn(List<String> tags, Pageable pageable);
+    Page<Job> findDistinctByTagsIn(List<String> tags, Pageable pageable);
 }

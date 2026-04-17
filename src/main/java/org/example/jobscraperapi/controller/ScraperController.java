@@ -2,9 +2,8 @@ package org.example.jobscraperapi.controller;
 
 import lombok.RequiredArgsConstructor;
 import org.example.jobscraperapi.service.JobScraperService;
+import org.example.jobscraperapi.service.JobSyncService;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/scraper")
@@ -13,8 +12,11 @@ public class ScraperController {
 
     private final JobScraperService scraperService;
 
+    private final JobSyncService syncService;
+
     @PostMapping("/run")
-    public List<JobScraperService.JobInfo> runScraper() {
-        return scraperService.scrapeJobs();
+    public String runSyncManually() {
+        syncService.performSync();
+        return "Synchronization started and saved to database!";
     }
 }
