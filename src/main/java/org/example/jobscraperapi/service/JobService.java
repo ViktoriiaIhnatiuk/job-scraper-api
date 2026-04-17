@@ -13,26 +13,28 @@ import org.springframework.stereotype.Service;
 public class JobService {
 
     private final JobRepository jobRepository;
+    private final JobMapper jobMapper;
 
-    public JobService(JobRepository jobRepository) {
+    public JobService(JobRepository jobRepository, JobMapper jobMapper) {
         this.jobRepository = jobRepository;
+        this.jobMapper = jobMapper;
     }
 
     public Page<JobDto> getAllJobs(Pageable pageable) {
         return jobRepository.findAll(pageable)
-                .map(JobMapper::toDto);
+                .map(jobMapper::toDto);
     }
 
     public JobDto getJobById(Long id) {
         Job job = jobRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Job not found: " + id));
 
-        return JobMapper.toDto(job);
+        return jobMapper.toDto(job);
     }
 
     public JobDto createJob(JobDto dto) {
-        Job saved = jobRepository.save(JobMapper.toEntity(dto));
-        return JobMapper.toDto(saved);
+        Job saved = jobRepository.save(jobMapper.toEntity(dto));
+        return jobMapper.toDto(saved);
     }
 
     public void deleteJob(Long id) {
@@ -44,11 +46,11 @@ public class JobService {
 
     public Page<JobDto> searchJobByTitle(String title, Pageable pageable) {
         return jobRepository.findByTitleContainingIgnoreCase(title, pageable)
-                .map(JobMapper::toDto);
+                .map(jobMapper::toDto);
     }
 
     public Page<JobDto> searchJobByCompany(String company, Pageable pageable) {
         return jobRepository.findByCompanyContainingIgnoreCase(company, pageable)
-                .map(JobMapper::toDto);
+                .map(jobMapper::toDto);
     }
 }
