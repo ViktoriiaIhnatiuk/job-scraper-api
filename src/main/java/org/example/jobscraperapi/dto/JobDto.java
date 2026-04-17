@@ -1,48 +1,36 @@
 package org.example.jobscraperapi.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
+import lombok.*;
 
+import java.util.List;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@Schema(description = "Job vacancy data transfer object")
 public class JobDto {
 
     private Long id;
-    @NotBlank(message = "Title cannot be empty")
-    @Size(min = 2, max = 100)
+
+    @NotBlank(message = "Title is required")
+    @Schema(example = "Executive Assistant")
     private String title;
-    @NotBlank(message = "Company cannot be empty")
-    @Size(min = 2, max = 100)
+
+    @NotBlank(message = "Company name is required")
+    @Schema(example = "Axiom AI")
     private String company;
 
-    public JobDto() {
-    }
+    @Schema(example = "San Francisco, CA, USA")
+    private String location;
 
-    public JobDto(Long id, String title, String company) {
-        this.id = id;
-        this.title = title;
-        this.company = company;
-    }
+    @Schema(example = "https://jobs.ashbyhq.com/...")
+    private String link;
 
-    public Long getId() {
-        return id;
-    }
+    private String description;
 
-    public String getTitle() {
-        return title;
-    }
-
-    public String getCompany() {
-        return company;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public void setCompany(String company) {
-        this.company = company;
-    }
+    @Schema(example = "[\"SaaS\", \"Cleantech\"]")
+    private List<String> tags;
 }

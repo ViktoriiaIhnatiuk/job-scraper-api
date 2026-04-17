@@ -1,48 +1,39 @@
 package org.example.jobscraperapi.model;
 
 import jakarta.persistence.*;
+import lombok.*;
+
+import java.util.List;
 
 @Entity
 @Table(name = "jobs")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@ToString
 public class Job {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(unique = true)
+    private String externalId;
+
     private String title;
-
+    private String location;
     private String company;
+    
+    @Column(columnDefinition = "TEXT")
+    private String link;
 
-    public Job() {
-    }
+    @Column(columnDefinition = "TEXT")
+    private String description;
 
-    public Job(String title, String company) {
-        this.title = title;
-        this.company = company;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public String getCompany() {
-        return company;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public void setCompany(String company) {
-        this.company = company;
-    }
+    @ElementCollection
+    @CollectionTable(name = "job_tags", joinColumns = @JoinColumn(name = "job_id"))
+    @Column(name = "tag")
+    private List<String> tags;
 }
